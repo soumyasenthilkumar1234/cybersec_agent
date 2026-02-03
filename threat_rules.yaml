@@ -1,0 +1,32 @@
+- rule:
+    if:
+      - source_ip in blacklist
+    then:
+      - risk: "Critical"
+      - reason: "Source IP is blacklisted."
+
+- rule:
+    if:
+      - event_type == "multiple_failed_logins"
+      - count >= 5
+    then:
+      - risk: "High"
+      - reason: "Multiple failed logins detected."
+
+- rule:
+    if:
+      - event_type == "suspicious_file"
+      - file_ext in [".exe", ".scr"]
+      - from_untrusted_source == true
+    then:
+      - risk: "Medium"
+      - reason: "Suspicious file from untrusted source."
+
+- rule:
+    if:
+      - event_type == "login"
+      - time in ["00:00-05:00"]
+      - location != user_location
+    then:
+      - risk: "High"
+      - reason: "Unusual login time/location."

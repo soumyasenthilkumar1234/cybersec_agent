@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cybersecurity Threat Detection Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <body>
+<!-- Animated moving cyber shield SVG -->
+<svg class="cyber-svg" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="25" cy="25" rx="20" ry="23" fill="#1ae1fa" opacity="0.15"/>
+    <ellipse cx="25" cy="25" rx="18" ry="21" fill="#3ffefd" opacity="0.28"/>
+    <ellipse cx="25" cy="25" rx="14" ry="17" fill="#9cfaf7" opacity="0.10"/>
+    <path d="M25 7 L38 13 L38 30 Q30 43 25 43 Q20 43 12 30 L12 13 Z"
+        fill="#27fbff" stroke="#c2fdfa" stroke-width="1.8" filter="url(#shieldGlow)"/>
+    <defs>
+        <filter id="shieldGlow" x="0" y="0" width="50" height="50">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.7" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+</svg>
+
+<div class="container">
+    <h1>Cybersecurity Threat Detection</h1>
+    <p class="desc">Knowledge-Based Reasoning | Professional Demo</p>
+    <form method="post" class="card">
+        <div class="form-row">
+            <label>Event Type:</label>
+            <select name="event_type" required>
+                <option value="" disabled selected>Choose</option>
+                <option value="multiple_failed_logins" {% if inp.event_type=="multiple_failed_logins" %}selected{% endif %}>Multiple Failed Logins</option>
+                <option value="suspicious_file" {% if inp.event_type=="suspicious_file" %}selected{% endif %}>Suspicious File</option>
+                <option value="login" {% if inp.event_type=="login" %}selected{% endif %}>Login</option>
+                <option value="normal_activity" {% if inp.event_type=="normal_activity" %}selected{% endif %}>Normal Activity</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label>Count (for logins):</label>
+            <input type="number" name="count" value="{{ inp.count | default(0) }}" min="0" placeholder="e.g. 5">
+        </div>
+        <div class="form-row">
+            <label>Source IP:</label>
+            <input type="text" name="source_ip" value="{{ inp.source_ip | default('') }}" placeholder="e.g. 192.168.1.10">
+        </div>
+        <div class="form-row">
+            <label>File Extension:</label>
+            <input type="text" name="file_ext" value="{{ inp.file_ext | default('') }}" placeholder=".exe, .scr">
+        </div>
+        <div class="form-row">
+            <label>From Untrusted Source?</label>
+            <input type="checkbox" name="from_untrusted_source" {% if inp.from_untrusted_source %}checked{% endif %}>
+        </div>
+        <div class="form-row">
+            <label>Login Time (24hr HH:MM):</label>
+            <input type="time" name="time" value="{{ inp.time | default('') }}">
+        </div>
+        <div class="form-row">
+            <label>Location:</label>
+            <input type="text" name="location" value="{{ inp.location | default('') }}" placeholder="e.g. New York">
+        </div>
+        <div class="form-row">
+            <label>User's Normal Location:</label>
+            <input type="text" name="user_location" value="{{ inp.user_location | default('') }}" placeholder="e.g. California">
+        </div>
+
+        <button type="submit">Assess Threat</button>
+    </form>
+    {% if result %}
+    <div class="result-card {{ result.risk | lower }}">
+        <h2>Risk Level: {{ result.risk }}</h2>
+        <p>{{ result.reason }}</p>
+    </div>
+    {% endif %}
+    <footer>
+        <hr>
+        <p class="footer">Knowledge Based AI | Flask &copy; 2025</p>
+    </footer>
+</div>
+</body>
+</html>
